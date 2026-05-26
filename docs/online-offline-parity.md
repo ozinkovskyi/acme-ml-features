@@ -23,3 +23,7 @@ If a model trained on offline data assumes "value at exact time t", but online s
 
 - **Don't compute features inline in the prediction code.** Even for "easy" features. That's how online/offline divergence starts.
 - **Don't add a feature without putting it in the registry.** Untracked features mean nobody can backfill if they go bad.
+
+## Drift-monitoring job (planned)
+
+In addition to weekly parity checks, run a daily job that compares the prediction distribution against a baseline. Sudden shifts in score distribution often catch feature-engineering bugs faster than parity checks. Tracked in OPS-2098.
