@@ -1,0 +1,44 @@
+# Source of truth for what features exist.
+# Each entry lists the offline table (in Snowflake) and the online key pattern in Redis.
+# Adding a feature: add here + create the SQL in acme-data-pipelines + redeploy.
+
+features:
+  user_runs_last_7d:
+    description: Number of runs the user triggered in the last 7 days
+    offline_table: features.user_runs_last_7d
+    entity: user_id
+    online_key_pattern: "feat:user:{user_id}:runs_7d"
+    online_ttl_hours: 26  # daily refresh + 2h slack
+    value_type: int
+
+  user_pause_rate_last_30d:
+    description: Fraction of runs that paused for approval in last 30 days
+    offline_table: features.user_pause_rate_last_30d
+    entity: user_id
+    online_key_pattern: "feat:user:{user_id}:pause_rate_30d"
+    online_ttl_hours: 26
+    value_type: float
+
+  user_distinct_workflows_last_90d:
+    description: Number of distinct workflows the user has run in last 90 days
+    offline_table: features.user_distinct_workflows_last_90d
+    entity: user_id
+    online_key_pattern: "feat:user:{user_id}:distinct_wfs_90d"
+    online_ttl_hours: 26
+    value_type: int
+
+  org_runs_last_24h:
+    description: Total runs across org in last 24 hours
+    offline_table: features.org_runs_last_24h
+    entity: org_id
+    online_key_pattern: "feat:org:{org_id}:runs_24h"
+    online_ttl_hours: 2
+    value_type: int
+
+  workflow_failure_rate_last_7d:
+    description: Workflow-specific failure rate in last 7 days
+    offline_table: features.workflow_failure_rate_last_7d
+    entity: workflow_id
+    online_key_pattern: "feat:wf:{workflow_id}:fail_rate_7d"
+    online_ttl_hours: 26
+    value_type: float
