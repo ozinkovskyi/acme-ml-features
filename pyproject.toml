@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "acme-ml-features"
-version = "0.6.4"
+version = "0.6.5"
 description = "Online feature store + model serving for the Acme Workflow platform"
 authors = ["Acme ML Platform <ml-platform@acmeworkflow.example>"]
 license = "MIT"
